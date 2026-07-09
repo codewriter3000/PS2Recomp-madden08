@@ -1,0 +1,55 @@
+#include <stdexcept>
+#include "ps2_runtime_macros.h"
+#include "ps2_runtime.h"
+#include "ps2_recompiled_functions.h"
+#include "ps2_recompiled_stubs.h"
+
+#include "ps2_syscalls.h"
+#include "ps2_stubs.h"
+
+#ifdef PS2_FUNCTION_LOG_TRACKER
+#include "ps2_log.h"
+#endif
+
+// Function: FUN_00644d18
+// Address: 0x644d18 - 0x644d30
+void FUN_00644d18_0x644d18(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime) {
+#ifdef PS2_FUNCTION_LOG_TRACKER
+    PS_LOG_ENTRY("FUN_00644d18_0x644d18");
+#endif
+
+    ctx->pc = 0x644d18u;
+
+    // 0x644d18: 0x3c020087  lui         $v0, 0x87
+    ctx->pc = 0x644d18u;
+    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)135 << 16));
+    // 0x644d1c: 0x42080  sll         $a0, $a0, 2
+    ctx->pc = 0x644d1cu;
+    SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 2));
+    // 0x644d20: 0x24429ec0  addiu       $v0, $v0, -0x6140
+    ctx->pc = 0x644d20u;
+    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294942400));
+    // 0x644d24: 0x822021  addu        $a0, $a0, $v0
+    ctx->pc = 0x644d24u;
+    SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 2)));
+    // 0x644d28: 0x3e00008  jr          $ra
+    ctx->pc = 0x644D28u;
+    {
+        const uint32_t jumpTarget = GPR_U32(ctx, 31);
+        ctx->pc = 0x644D2Cu;
+        ctx->in_delay_slot = true;
+        ctx->branch_pc = 0x644D28u;
+        // 0x644d2c: 0x8c820000  lw          $v0, 0x0($a0) (Delay Slot)
+        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+        ctx->in_delay_slot = false;
+        ctx->pc = jumpTarget;
+        #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
+        (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x644D28u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
+        return;
+        #else
+        ctx->pc = jumpTarget;
+        return;
+        #endif
+    }
+    ctx->pc = 0x644D30u;
+}

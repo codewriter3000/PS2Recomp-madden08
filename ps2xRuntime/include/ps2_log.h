@@ -11,13 +11,13 @@
 #include <string>
 #include <vector>
 
-#ifndef PS2_RUNTIME_LOGS
-#define PS2_RUNTIME_LOGS 0
-#endif
+//#ifndef PS2_RUNTIME_LOGS
+#define PS2_RUNTIME_LOGS 1
+//#endif
 
-#ifndef AGRESSIVE_LOGS
-#define AGRESSIVE_LOGS 0
-#endif
+//#ifndef AGRESSIVE_LOGS
+#define AGRESSIVE_LOGS 1
+//#endif
 
 namespace ps2_log
 {

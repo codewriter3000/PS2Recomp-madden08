@@ -1,0 +1,67 @@
+#include <stdexcept>
+#include "ps2_runtime_macros.h"
+#include "ps2_runtime.h"
+#include "ps2_recompiled_functions.h"
+#include "ps2_recompiled_stubs.h"
+
+#include "ps2_syscalls.h"
+#include "ps2_stubs.h"
+
+#ifdef PS2_FUNCTION_LOG_TRACKER
+#include "ps2_log.h"
+#endif
+
+// Function: sub_00789028
+// Address: 0x789028 - 0x789050
+void sub_00789028_0x789028(uint8_t* rdram, R5900Context* ctx, PS2Runtime *runtime) {
+#ifdef PS2_FUNCTION_LOG_TRACKER
+    PS_LOG_ENTRY("sub_00789028_0x789028");
+#endif
+
+    ctx->pc = 0x789028u;
+
+    // 0x789028: 0x44036000  mfc1        $v1, $f12
+    ctx->pc = 0x789028u;
+    { uint32_t bits; std::memcpy(&bits, &ctx->f[12], sizeof(bits)); SET_GPR_U32(ctx, 3, bits); }
+    // 0x78902c: 0x60102d  daddu       $v0, $v1, $zero
+    ctx->pc = 0x78902cu;
+    SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
+    // 0x789030: 0x3c047fff  lui         $a0, 0x7FFF
+    ctx->pc = 0x789030u;
+    SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)32767 << 16));
+    // 0x789034: 0x3484ffff  ori         $a0, $a0, 0xFFFF
+    ctx->pc = 0x789034u;
+    SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)65535);
+    // 0x789038: 0x3c037f80  lui         $v1, 0x7F80
+    ctx->pc = 0x789038u;
+    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)32640 << 16));
+    // 0x78903c: 0x441024  and         $v0, $v0, $a0
+    ctx->pc = 0x78903cu;
+    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 4));
+    // 0x789040: 0x621023  subu        $v0, $v1, $v0
+    ctx->pc = 0x789040u;
+    SET_GPR_S32(ctx, 2, (int32_t)SUB32(GPR_U32(ctx, 3), GPR_U32(ctx, 2)));
+    // 0x789044: 0x3e00008  jr          $ra
+    ctx->pc = 0x789044u;
+    {
+        const uint32_t jumpTarget = GPR_U32(ctx, 31);
+        ctx->pc = 0x789048u;
+        ctx->in_delay_slot = true;
+        ctx->branch_pc = 0x789044u;
+        // 0x789048: 0x217c2  srl         $v0, $v0, 31 (Delay Slot)
+        SET_GPR_S32(ctx, 2, (int32_t)SRL32(GPR_U32(ctx, 2), 31));
+        ctx->in_delay_slot = false;
+        ctx->pc = jumpTarget;
+        #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
+        (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x789044u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
+        return;
+        #else
+        ctx->pc = jumpTarget;
+        return;
+        #endif
+    }
+    ctx->pc = 0x78904Cu;
+    // 0x78904c: 0x0  nop
+    ctx->pc = 0x78904cu;
+    // NOP
+}
